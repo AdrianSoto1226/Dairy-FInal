@@ -1,4 +1,4 @@
-# Dairy Operation | Cattle Management Portfolio
+# Wyatts Dairy Operation
 
 A starter website layout for a dairy cattle management final project.
 
