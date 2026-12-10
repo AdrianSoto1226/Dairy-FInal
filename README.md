@@ -1,4 +1,4 @@
-# Wyatts Dairy Operation
+# DV Dairy Operation
 
 A starter website layout for a dairy cattle management final project.
 
