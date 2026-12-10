@@ -784,6 +784,184 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* Reproduction & Genetics topic pages */
+.topic-grid > .topic-link-card {
+  display: flex;
+  min-height: 166px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+}
+#reproduction .topic-grid { gap: 14px 28px; }
+.topic-link-card h3 { margin: 0 0 8px; }
+.topic-link-card h3 a { color: var(--forest); }
+.topic-link-card h3 a:hover,
+.topic-link-card h3 a:focus-visible { color: var(--gold); }
+.topic-link-card h3 a:focus-visible,
+.topic-learn-more:focus-visible,
+.reproduction-back-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.topic-link-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.topic-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 15px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+}
+.topic-learn-more:hover { color: var(--forest); }
+.reproduction-hero {
+  padding: 66px max(6vw, 24px);
+  background: linear-gradient(115deg, var(--forest-deep), var(--forest-surface));
+  color: white;
+}
+.reproduction-hero-inner,
+.reproduction-content {
+  width: min(1000px, 88vw);
+  margin: 0 auto;
+}
+.reproduction-hero h1 {
+  max-width: 850px;
+  margin: 0 0 14px;
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5.5vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.12;
+}
+.reproduction-hero .section-lead {
+  max-width: 760px;
+  color: #d4e0d7;
+  font-size: 15px;
+}
+.reproduction-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+  padding: 10px 14px;
+  border: 1px solid rgba(224, 189, 125, .65);
+  border-radius: 5px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 750;
+  transition: background .2s, color .2s;
+}
+.reproduction-back-link:hover {
+  background: var(--gold);
+  color: #090b09;
+}
+.reproduction-content { padding: 36px 0 76px; }
+.reproduction-content > * + * { margin-top: 23px; }
+.plan-context,
+.repro-callout {
+  padding: 18px 21px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: var(--sage);
+  color: var(--muted);
+  font-size: 13px;
+}
+.plan-context p,
+.repro-callout p { margin: 0; }
+.plan-context strong,
+.repro-callout strong { color: var(--forest); }
+.repro-section {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.repro-section h2,
+.repro-section h3 {
+  margin: 0 0 12px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.repro-section h2 { font-size: 25px; }
+.repro-section h3 { margin-top: 21px; font-size: 18px; }
+.repro-section h3:first-child { margin-top: 0; }
+.repro-section p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.repro-section p:last-child { margin-bottom: 0; }
+.repro-list {
+  margin: 10px 0 0;
+  padding-left: 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.repro-list li + li { margin-top: 7px; }
+.repro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.repro-grid .repro-section { height: 100%; }
+.repro-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.repro-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--muted);
+  font-size: 12px;
+}
+.repro-table caption {
+  padding: 12px 14px;
+  color: var(--forest);
+  font-weight: 750;
+  text-align: left;
+}
+.repro-table th,
+.repro-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.repro-table thead th {
+  color: var(--forest);
+  font-size: 11px;
+  letter-spacing: .03em;
+}
+.repro-table tbody th { color: var(--ink); font-weight: 700; }
+.repro-sources a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.repro-sources a:hover { color: var(--gold); }
+.repro-footer-link { margin-top: 28px; }
+@media (max-width: 680px) {
+  .repro-grid { grid-template-columns: 1fr; }
+  .reproduction-hero { padding-top: 53px; padding-bottom: 52px; }
+  .repro-section { padding: 20px; }
+  .repro-table { min-width: 580px; }
+}
+
 /* AMOLED dark theme */
 .site-header {
   background: rgba(0, 0, 0, .92);
