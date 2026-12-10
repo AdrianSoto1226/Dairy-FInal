@@ -1227,6 +1227,14 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   line-height: 1.35;
 }
+.reproductive-health-page .health-foundation-card h3 {
+  min-height: 3.5em;
+  margin-bottom: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(224, 189, 125, .28);
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
 .reproductive-health-page .health-foundation-card p,
 .reproductive-health-page .health-foundation-card .repro-list {
   color: var(--muted);
@@ -1341,6 +1349,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 680px) {
   .reproductive-health-page .health-foundation-grid { grid-template-columns: 1fr; }
+  .reproductive-health-page .health-foundation-card h3 { min-height: 0; }
   .reproductive-health-page .calving-care-label { align-items: flex-start; gap: 10px; }
   .reproductive-health-page .disease-plan-card {
     grid-template-columns: 1fr;
