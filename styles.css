@@ -1243,21 +1243,39 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.7;
 }
 .reproductive-health-page .disease-plan-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: start;
-  gap: 12px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 0;
   margin-top: 20px;
+  border-top: 1px solid var(--line);
 }
 .reproductive-health-page .disease-plan-card {
-  grid-column: span 2;
-  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(150px, .42fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 20px;
+  padding: 16px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   border-left: 2px solid var(--forest-surface);
-  background: var(--sage);
+  border-radius: 0;
+  background: transparent;
 }
-.reproductive-health-page .disease-plan-card:nth-child(4) { grid-column: 2 / span 2; }
-.reproductive-health-page .disease-plan-card:nth-child(5) { grid-column: 4 / span 2; }
-.reproductive-health-page .disease-plan-card h3 { font-size: 16px; }
+.reproductive-health-page .disease-plan-card .health-card-index {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 6px;
+}
+.reproductive-health-page .disease-plan-card h3 {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-size: 16px;
+}
 .reproductive-health-page .disease-plan-card p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
   margin-bottom: 0;
   font-size: 12px;
   line-height: 1.7;
@@ -1296,26 +1314,6 @@ a { color: inherit; text-decoration: none; }
 }
 .reproductive-health-page .newborn-care-grid h4 { margin-bottom: 7px; }
 
-@media (max-width: 900px) {
-  .reproductive-health-page .disease-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reproductive-health-page .disease-plan-card,
-  .reproductive-health-page .disease-plan-card:nth-child(4) { grid-column: auto; }
-  .reproductive-health-page .disease-plan-card:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-    align-items: center;
-    gap: 0 24px;
-  }
-  .reproductive-health-page .disease-plan-card:last-child .health-card-index,
-  .reproductive-health-page .disease-plan-card:last-child h3 {
-    grid-column: 1;
-  }
-  .reproductive-health-page .disease-plan-card:last-child p {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-}
 @media (max-width: 760px) {
   .reproductive-health-page .health-foundation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reproductive-health-page .calving-care-grid { grid-template-columns: 1fr; }
@@ -1326,14 +1324,19 @@ a { color: inherit; text-decoration: none; }
   }
 }
 @media (max-width: 680px) {
-  .reproductive-health-page .health-foundation-grid,
-  .reproductive-health-page .disease-plan-grid { grid-template-columns: 1fr; }
-  .reproductive-health-page .disease-plan-card:last-child {
-    grid-column: auto;
-    display: block;
-    width: auto;
+  .reproductive-health-page .health-foundation-grid { grid-template-columns: 1fr; }
+  .reproductive-health-page .disease-plan-card {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 14px 10px;
   }
-  .reproductive-health-page .disease-plan-card:last-child p { grid-column: auto; grid-row: auto; }
+  .reproductive-health-page .disease-plan-card .health-card-index,
+  .reproductive-health-page .disease-plan-card h3,
+  .reproductive-health-page .disease-plan-card p {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .reproductive-health-page .disease-plan-card p { margin-top: 8px; }
   .reproductive-health-page .health-foundation-card:last-child {
     grid-column: auto;
     justify-self: stretch;
