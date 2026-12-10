@@ -661,22 +661,39 @@ a { color: inherit; text-decoration: none; }
   font-family: Georgia, serif;
   font-size: 22px;
 }
-.herd-list {
-  display: grid;
-  gap: 13px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.herd-population-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11px;
 }
-.herd-list li {
-  display: grid;
-  gap: 3px;
-  padding-bottom: 12px;
+.herd-population-table caption {
+  padding-bottom: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: left;
+}
+.herd-population-table th,
+.herd-population-table td {
+  padding: 8px 6px;
   border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
 }
-.herd-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-.herd-list strong { color: var(--forest); font-size: 12px; }
-.herd-list span { color: var(--muted); font-size: 11px; }
+.herd-population-table thead th {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.herd-population-table th:first-child { width: 34%; }
+.herd-population-table tbody th { color: var(--forest); font-size: 11px; }
+.herd-population-table td { color: var(--muted); font-size: 10px; line-height: 1.55; }
+.herd-population-table .herd-count {
+  width: 15%;
+  text-align: right;
+  white-space: nowrap;
+}
 .facility-pills {
   display: flex;
   flex-wrap: wrap;
