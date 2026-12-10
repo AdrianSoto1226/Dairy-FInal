@@ -176,6 +176,11 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   line-height: 1.25;
 }
+.info-card h3 a:hover { color: var(--gold); }
+.info-card h3 a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
 .placeholder { margin: 0; color: #7a867f; font-size: 13px; }
 .feature-section { background: var(--sage-light); border-top: 1px solid #e8eee7; border-bottom: 1px solid #e8eee7; }
 .feature-section.soft { background: #f6f4ed; }
