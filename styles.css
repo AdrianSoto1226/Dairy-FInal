@@ -1287,29 +1287,42 @@ a { color: inherit; text-decoration: none; }
   font-size: 12px;
 }
 .reproductive-health-page .calving-care-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 14px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
 }
 .reproductive-health-page .calving-care-card {
-  padding: 19px;
-  border-top: 1px solid rgba(224, 189, 125, .45);
-  background: var(--sage);
+  padding: 14px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid rgba(224, 189, 125, .45);
+  background: transparent;
 }
-.reproductive-health-page .calving-care-card h3 { margin-bottom: 12px; }
-.reproductive-health-page .calving-care-card p,
-.reproductive-health-page .calving-care-card .repro-list {
+.reproductive-health-page .calving-care-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.reproductive-health-page .calving-care-label .health-card-index { flex: 0 0 auto; margin: 0; }
+.reproductive-health-page .calving-care-label h3 { margin: 0; font-size: 16px; }
+.reproductive-health-page .calving-care-copy p,
+.reproductive-health-page .calving-care-copy .repro-list {
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
 }
-.reproductive-health-page .calving-care-card .repro-list { padding-left: 18px; }
+.reproductive-health-page .calving-care-copy p:last-child { margin-bottom: 0; }
+.reproductive-health-page .calving-care-copy .repro-list { padding-left: 18px; }
 .reproductive-health-page .newborn-care-grid {
   grid-template-columns: 1fr;
   gap: 0;
 }
 .reproductive-health-page .newborn-care-grid > div + div {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
 }
 .reproductive-health-page .newborn-care-grid h4 { margin-bottom: 7px; }
@@ -1325,6 +1338,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 680px) {
   .reproductive-health-page .health-foundation-grid { grid-template-columns: 1fr; }
+  .reproductive-health-page .calving-care-label { align-items: flex-start; gap: 10px; }
   .reproductive-health-page .disease-plan-card {
     grid-template-columns: 1fr;
     gap: 0;
