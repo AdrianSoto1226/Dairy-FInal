@@ -1,15 +1,17 @@
 :root {
-  --forest: #173d32;
-  --forest-deep: #102c25;
-  --sage: #dce8dd;
-  --sage-light: #f2f6f1;
-  --cream: #faf9f5;
-  --ink: #1e2b26;
-  --muted: #68766f;
-  --line: #e1e7e0;
-  --white: #ffffff;
-  --gold: #c39a5b;
-  --shadow: 0 14px 34px rgba(24, 52, 41, .08);
+  color-scheme: dark;
+  --forest: #9acfa8;
+  --forest-deep: #040805;
+  --forest-surface: #102519;
+  --sage: #141a15;
+  --sage-light: #0b0e0b;
+  --cream: #000000;
+  --ink: #f3f5f3;
+  --muted: #a4ada6;
+  --line: #282e29;
+  --white: #090b09;
+  --gold: #e0bd7d;
+  --shadow: 0 14px 34px rgba(0, 0, 0, .45);
 }
 
 * { box-sizing: border-box; }
@@ -758,4 +760,71 @@ a { color: inherit; text-decoration: none; }
     padding: 24px;
     background-position: center;
   }
+}
+
+/* AMOLED dark theme */
+.site-header {
+  background: rgba(0, 0, 0, .92);
+  border-bottom-color: var(--line);
+}
+.brand-mark,
+.team-back-button {
+  background: var(--forest-surface);
+}
+.team-back-button { border-color: var(--forest-surface); }
+.main-nav a,
+.placeholder,
+.team-photo-placeholder,
+.environment-card p,
+.compact-list,
+.management-note p { color: var(--muted); }
+.button:hover {
+  background: var(--white);
+  color: var(--forest);
+}
+.hero {
+  background:
+    linear-gradient(115deg, rgba(4, 8, 5, .98), rgba(16, 37, 25, .92)),
+    radial-gradient(circle at 80% 20%, #294633, transparent 40%);
+}
+.team-hero,
+.operation-hero {
+  background: linear-gradient(115deg, var(--forest-deep), var(--forest-surface));
+}
+.feature-section,
+.feature-section.soft,
+.timeline-section,
+.operation-environment,
+.operation-layout-section { background: var(--sage-light); }
+.feature-section { border-color: var(--line); }
+.feature-index,
+.photo-camera { border-color: var(--line); }
+.topic-grid > div { border-color: var(--line); }
+.closing-grid > div { border-color: var(--line); }
+.calendar-placeholder,
+.risk-placeholder,
+.site-footer,
+.team-card,
+.snapshot-card,
+.environment-card,
+.goal-card,
+.herd-panel { background: var(--white); }
+.calendar-placeholder { border-color: var(--line); }
+.team-photo-placeholder {
+  background: linear-gradient(145deg, var(--sage-light), var(--sage));
+}
+.team-photo-frame { background: var(--sage); }
+.team-photo-tip code,
+.environment-icon,
+.climate-stats div,
+.facility-pills span,
+.management-note { background: var(--sage); }
+.environment-card,
+.management-note { border-color: var(--line); }
+.facility-pills span { color: var(--forest); }
+.management-note > div + div { border-color: var(--line); }
+.integration-section,
+.mission-panel { background: var(--forest-surface); }
+@media (max-width: 760px) {
+  .management-note > div + div { border-top-color: var(--line); }
 }
