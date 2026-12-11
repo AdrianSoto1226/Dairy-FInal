@@ -168,7 +168,7 @@ a { color: inherit; text-decoration: none; }
 }
 .info-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .card-number { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
-.info-card h3, .topic-grid h3, .calendar-placeholder h3, .risk-placeholder h3, .integration-grid h3 {
+.info-card h3, .topic-grid h3, .calendar-placeholder h3, .integration-grid h3 {
   margin: 8px 0 7px;
   color: var(--forest);
   font-family: Georgia, serif;
@@ -201,18 +201,35 @@ a { color: inherit; text-decoration: none; }
 .topic-grid > div { padding: 17px 0; border-top: 1px solid #dce5dc; }
 .topic-grid h3 { margin: 0 0 6px; font-size: 18px; }
 .timeline-section { background: #edf2ec; }
-.risk-placeholder {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 22px;
+.risk-groups { display: grid; gap: 32px; margin-top: 32px; }
+.risk-group-title {
+  margin: 0 0 14px;
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 2.4vw, 26px);
+  font-weight: 600;
+}
+.risk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.risk-card {
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: white;
+  background: var(--white);
+  box-shadow: 0 5px 20px rgba(24,52,41,.025);
 }
-.risk-placeholder > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
-.risk-placeholder h3 { margin-top: 0; font-size: 18px; }
-.helper-text { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.risk-number { display: inline-block; margin-bottom: 8px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.risk-card h4 {
+  margin: 0 0 16px;
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.risk-card dl { display: grid; gap: 14px; margin: 0; }
+.risk-card dl > div + div { padding-top: 13px; border-top: 1px solid var(--line); }
+.risk-card dt { color: var(--forest); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.risk-card dd { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .integration-section { background: var(--forest); color: white; }
 .integration-section .section-heading h2 { color: white; }
 .integration-section .section-lead { color: #cbd9cf; }
@@ -271,8 +288,7 @@ a { color: inherit; text-decoration: none; }
   .two-col, .three-col, .topic-grid, .integration-grid, .closing-grid { grid-template-columns: 1fr; }
   .feature-layout { grid-template-columns: 1fr; gap: 15px; }
   .feature-index { width: 54px; height: 54px; font-size: 21px; }
-  .risk-placeholder { grid-template-columns: 1fr; }
-  .risk-placeholder > div + div { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .risk-grid { grid-template-columns: 1fr; }
   .site-footer { align-items: flex-start; flex-direction: column; }
 }
 
@@ -1102,7 +1118,6 @@ a { color: inherit; text-decoration: none; }
 .topic-grid > div { border-color: var(--line); }
 .closing-grid > div { border-color: var(--line); }
 .calendar-placeholder,
-.risk-placeholder,
 .site-footer,
 .team-card,
 .snapshot-card,
