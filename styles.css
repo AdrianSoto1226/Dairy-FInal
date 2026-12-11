@@ -1236,7 +1236,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--gold);
   content: "";
 }
-.season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.season-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .season-card {
   align-self: start;
   overflow: hidden;
@@ -1280,7 +1280,13 @@ a { color: inherit; text-decoration: none; }
   line-height: 1;
 }
 .season-card[open] .season-toggle { transform: rotate(45deg); }
-.season-card ul { margin: 0; padding: 2px 18px 17px 54px; }
+.season-card ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 4px 20px 18px 54px;
+}
 .season-card li { padding: 5px 0 5px 2px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .cycle-timeline,
 .heifer-timeline { margin: 0; padding: 0; list-style: none; }
@@ -1322,10 +1328,10 @@ a { color: inherit; text-decoration: none; }
   .calendar-herd-stats span { font-size: 8px; }
   .year-round-list,
   .season-grid { grid-template-columns: 1fr; }
+  .season-card ul { grid-template-columns: 1fr; padding-left: 48px; }
   .season-card summary { grid-template-columns: 24px 1fr 20px; }
   .season-focus { grid-column: 2; grid-row: 2; }
   .season-toggle { grid-column: 3; grid-row: 1 / span 2; }
-  .season-card ul { padding-left: 48px; }
   .cycle-timeline li { grid-template-columns: 1fr; gap: 5px; padding: 13px 10px; }
   .heifer-timeline { grid-template-columns: 1fr; }
 }
