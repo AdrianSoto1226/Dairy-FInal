@@ -201,17 +201,6 @@ a { color: inherit; text-decoration: none; }
 .topic-grid > div { padding: 17px 0; border-top: 1px solid #dce5dc; }
 .topic-grid h3 { margin: 0 0 6px; font-size: 18px; }
 .timeline-section { background: #edf2ec; }
-.calendar-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-  padding: 30px;
-  border: 1px dashed #bdcdbf;
-  border-radius: 8px;
-  background: rgba(255,255,255,.65);
-}
-.calendar-icon { color: var(--forest); font-size: 42px; }
-.calendar-placeholder h3 { margin-top: 0; }
 .risk-placeholder {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
@@ -284,7 +273,6 @@ a { color: inherit; text-decoration: none; }
   .feature-index { width: 54px; height: 54px; font-size: 21px; }
   .risk-placeholder { grid-template-columns: 1fr; }
   .risk-placeholder > div + div { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-  .calendar-placeholder { align-items: flex-start; padding: 22px; }
   .site-footer { align-items: flex-start; flex-direction: column; }
 }
 
@@ -1164,6 +1152,182 @@ a { color: inherit; text-decoration: none; }
     transform: none;
     transition: none;
   }
+}
+
+/* Annual management calendar */
+.calendar-overview,
+.calendar-subsection {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.calendar-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, .8fr);
+  align-items: center;
+  gap: 24px;
+  border-left: 3px solid var(--gold);
+}
+.calendar-overview > p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.calendar-herd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.calendar-herd-stats > div {
+  display: flex;
+  min-height: 78px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sage);
+}
+.calendar-herd-stats strong {
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.2;
+}
+.calendar-herd-stats span { margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+.calendar-subsection { margin-top: 22px; }
+.calendar-subheading { margin-bottom: 18px; }
+.calendar-subheading .eyebrow { margin-bottom: 7px; }
+.calendar-subheading h3 {
+  margin: 0 0 7px;
+  color: var(--forest);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(21px, 2.5vw, 27px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.calendar-subheading > p:last-child { max-width: 76ch; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.year-round-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.year-round-list li {
+  position: relative;
+  padding: 12px 8px 12px 23px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.year-round-list li::before {
+  position: absolute;
+  top: 18px;
+  left: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
+}
+.season-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.season-card {
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--sage);
+}
+.season-card summary {
+  display: grid;
+  grid-template-columns: 30px minmax(100px, .8fr) minmax(130px, 1fr) 20px;
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+.season-card summary::-webkit-details-marker { display: none; }
+.season-card summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.season-number {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.season-name { color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 700; }
+.season-name small { display: block; margin-top: 3px; color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 9px; font-weight: 500; }
+.season-focus { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.season-toggle {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgba(224, 189, 125, .45);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 16px;
+  line-height: 1;
+}
+.season-card[open] .season-toggle { transform: rotate(45deg); }
+.season-card ul { margin: 0; padding: 2px 18px 17px 54px; }
+.season-card li { padding: 5px 0 5px 2px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.cycle-timeline,
+.heifer-timeline { margin: 0; padding: 0; list-style: none; }
+.cycle-timeline { border-top: 1px solid var(--line); }
+.cycle-timeline li {
+  display: grid;
+  grid-template-columns: minmax(170px, .65fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 18px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid rgba(224, 189, 125, .55);
+}
+.cycle-stage { color: var(--forest); font-size: 11px; font-weight: 750; line-height: 1.55; }
+.cycle-timeline li p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.heifer-timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.heifer-timeline li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: 6px;
+  background: var(--sage);
+}
+.heifer-timeline li > span { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.heifer-timeline h4 { margin: 8px 0 6px; color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 14px; }
+.heifer-timeline p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+@media (max-width: 900px) {
+  .calendar-overview { grid-template-columns: 1fr; }
+  .calendar-herd-stats { max-width: 460px; }
+  .season-card summary { grid-template-columns: 24px minmax(100px, .8fr) minmax(100px, 1fr) 20px; gap: 8px; }
+  .heifer-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .calendar-overview,
+  .calendar-subsection { padding: 19px; }
+  .calendar-herd-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .calendar-herd-stats > div { min-height: 68px; padding: 9px; }
+  .calendar-herd-stats strong { font-size: 16px; }
+  .calendar-herd-stats span { font-size: 8px; }
+  .year-round-list,
+  .season-grid { grid-template-columns: 1fr; }
+  .season-card summary { grid-template-columns: 24px 1fr 20px; }
+  .season-focus { grid-column: 2; grid-row: 2; }
+  .season-toggle { grid-column: 3; grid-row: 1 / span 2; }
+  .season-card ul { padding-left: 48px; }
+  .cycle-timeline li { grid-template-columns: 1fr; gap: 5px; padding: 13px 10px; }
+  .heifer-timeline { grid-template-columns: 1fr; }
 }
 
 /* Reproductive health page layout */
