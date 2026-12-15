@@ -465,6 +465,7 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
 }
 .team-photo.conrad-photo { object-position: center 35%; }
+.team-photo.wyatt-photo { object-position: center 80%; }
 
 
 /* Operation overview page */
