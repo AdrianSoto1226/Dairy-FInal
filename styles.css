@@ -850,6 +850,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--white);
 }
 #reproduction .topic-grid { gap: 14px 28px; }
+#nutrition .topic-grid { gap: 14px 28px; }
 .topic-link-card h3 { margin: 0 0 8px; }
 .topic-link-card h3 a { color: var(--forest); }
 .topic-link-card h3 a:hover,
@@ -1152,6 +1153,16 @@ a { color: inherit; text-decoration: none; }
 .environment-calculation p { margin: 0; }
 .environment-calculation p + p { margin-top: 9px; }
 .environment-calculation strong { color: var(--forest); }
+.nutrition-calculation {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 5px 5px 0;
+  background: var(--sage);
+}
+.nutrition-calculation p { margin: 0 0 8px; }
+.nutrition-calculation p:last-child { margin-bottom: 0; }
+.nutrition-calculation strong { color: var(--forest); }
 .repro-sources a {
   color: var(--forest);
   text-decoration: underline;
