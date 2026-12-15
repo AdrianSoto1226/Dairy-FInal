@@ -697,7 +697,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
   font-size: 12px;
 }
-.operation-layout-section { background: #f0f4ee; }
+.operation-layout-section { background: var(--sage-light); }
 .herd-layout-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -705,9 +705,9 @@ a { color: inherit; text-decoration: none; }
 }
 .herd-panel {
   padding: 24px;
-  border: 1px solid #dfe7dd;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: var(--white);
 }
 .herd-panel h3, .management-note h3 {
   margin: 0 0 16px;
@@ -756,8 +756,8 @@ a { color: inherit; text-decoration: none; }
 .facility-pills span {
   padding: 7px 10px;
   border-radius: 20px;
-  background: #edf3eb;
-  color: #41584a;
+  background: var(--sage);
+  color: var(--forest);
   font-size: 10px;
   font-weight: 650;
 }
@@ -795,9 +795,9 @@ a { color: inherit; text-decoration: none; }
 .facility-sources {
   margin-top: 15px;
   padding: 24px;
-  border: 1px solid #dfe7dd;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: var(--white);
 }
 .facility-sources h3 {
   margin: 0 0 10px;
@@ -812,20 +812,20 @@ a { color: inherit; text-decoration: none; }
   gap: 24px;
   margin-top: 15px;
   padding: 24px;
-  border: 1px solid #dfe7dd;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #e5ede3;
+  background: var(--sage);
 }
 .management-note > div + div {
   padding-left: 24px;
-  border-left: 1px solid #cddacb;
+  border-left: 1px solid var(--line);
 }
 .management-note h3 { margin-bottom: 7px; font-size: 18px; }
-.management-note p { margin: 0; color: #66736b; font-size: 11px; line-height: 1.7; }
+.management-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 @media (max-width: 760px) {
   .snapshot-grid { grid-template-columns: 1fr; }
   .environment-grid, .herd-layout-grid, .goals-grid, .management-note { grid-template-columns: 1fr; }
-  .management-note > div + div { padding: 18px 0 0; border-left: 0; border-top: 1px solid #cddacb; }
+  .management-note > div + div { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 520px) {
   .operation-hero { padding-top: 62px; padding-bottom: 58px; }
